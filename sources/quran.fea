@@ -164,6 +164,18 @@ lookup FloatingHamza {
     sub hamza-ar.medi by hamza-ar.float;
 } FloatingHamza;
 
+# By the time this medial-hamza joining decision is made (in rlig), a dagger
+# alef right after the hamza has already been resolved by the ccmp rules
+# above to alefabove-ar.isol -- ccmp runs before rlig, so at that point it can
+# only ever see the bare, not-yet-joined hamza-ar, and conservatively picks
+# the non-joining (isol) dagger alef. Once we've now decided this particular
+# hamza *is* flanked by linking letters and joins visually, the dagger alef
+# needs to catch up: it should join too (medi), continuing the stroke beneath
+# it, same as it would after any other joining letter.
+lookup DaggerAlefIsolToMedi {
+    sub alefabove-ar.isol by alefabove-ar.medi;
+} DaggerAlefIsolToMedi;
+
 lookup LamAlefIsol {
     sub lam-ar by lam-ar.init.LamAlfIsol;
     sub alef-ar by alef-ar.fina.LamAlfIsol;
@@ -182,6 +194,9 @@ feature rlig {
     sub lam-ar.fina' lookup LamAlefFina hamza-ar' lookup FloatingHamza alef-ar' lookup LamAlefFina;
     # Medial hamza.
     sub @before' lookup Before hamza-ar' lookup MedialHamza @after' lookup After;
+    # Same, but with a dagger alef sitting between the hamza and the
+    # following letter (e.g. hamza + dagger-alef denoting an elided "aa").
+    sub @before' lookup Before hamza-ar' lookup MedialHamza alefabove-ar.isol' lookup DaggerAlefIsolToMedi @after' lookup After;
 } rlig;
 
 # This is the Unicode-sanctioned way of lam-alef with medial hamza.
