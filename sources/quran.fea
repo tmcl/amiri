@@ -229,6 +229,38 @@ feature rlig {
     sub [yehHamzaabove-ar yehHamzaabove-ar.init yehHamzaabove-ar.medi yehHamzaabove-ar.fina wawHamzaabove-ar wawHamzaabove-ar.fina]' lookup hamzakasra [kasra-ar kasratan-ar openkasratan-ar];
 } rlig;
 
+#
+# Dotless final yaa
+#
+# A yaa in final or isolated position carries no dots in Quranic
+# orthography: the Ottoman, Cairo and Madina print traditions all give a
+# final yaa and an alef maksura the same dotless shape, and tell them
+# apart only by the dagger alef above the latter. Amiri's own yeh-ar and
+# yeh-ar.fina keep their two dots, which is right for ordinary Arabic and
+# wrong for a mushaf -- so Quranic text that encodes by letter identity
+# (U+064A for every yaa, U+0649 only where the letter really is an alef
+# maksura, which is what KFGQPC's text does) comes out with dots the
+# print does not have. Sources that dodge this by spelling a dotless
+# final yaa U+0649 (Tanzil) or U+06CC (Corpus Coranicum's Cairo) pay for
+# it by losing the distinction, or by leaving the Arabic block for a
+# character no Arabic text uses.
+#
+# Substituting the base letter -- here, before the shaper picks positional
+# forms -- gives U+064A farsi yeh's shaping: dotted initial and medial,
+# which is correct, since a medial yaa does keep its dots; dotless final
+# and isolated, where yehFarsi-ar's nine glyphs have outlines identical to
+# alefMaksura-ar's. Every class that mentions yeh-ar lists yehFarsi-ar
+# beside it (classes.fea, and @JoiningLetterIsol/@before.isol above), so
+# nothing downstream changes behaviour.
+#
+# This is ccmp, not a Character Variant like cv53 above, because the
+# result must not depend on the text engine honouring
+# font-feature-settings -- iOS is documented to ignore them in many
+# contexts, and dots appearing on a mushaf is not an acceptable fallback.
+feature ccmp {
+    sub yeh-ar by yehFarsi-ar;
+} ccmp;
+
 #endif
 # small waw after isolated/final heh is lower than usual, so we use an
 # alternate glyph for that
