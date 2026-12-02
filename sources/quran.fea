@@ -142,7 +142,11 @@ feature ccmp {
 @before.fina = [yehHamzaabove-ar.fina beh-ar.fina teh-ar.fina theh-ar.fina jeem-ar.fina hah-ar.fina khah-ar.fina seen-ar.fina sheen-ar.fina sad-ar.fina dad-ar.fina tah-ar.fina zah-ar.fina ain-ar.fina ghain-ar.fina feh-ar.fina qaf-ar.fina kaf-ar.fina lam-ar.fina meem-ar.fina noon-ar.fina heh-ar.fina alefMaksura-ar.fina yeh-ar.fina yehFarsi-ar.fina];
 @after.isol = [alefMadda-ar alefHamzaabove-ar wawHamzaabove-ar alefHamzabelow-ar alef-ar tehMarbuta-ar dal-ar thal-ar reh-ar zain-ar waw-ar];
 @after.fina = [alefMadda-ar.fina alefHamzaabove-ar.fina wawHamzaabove-ar.fina alefHamzabelow-ar.fina alef-ar.fina tehMarbuta-ar.fina dal-ar.fina thal-ar.fina reh-ar.fina zain-ar.fina waw-ar.fina];
-@before = [@aKashida alefabove-ar.medi yehabove-ar.medi highwaw-ar.medi @before.isol @before.fina];
+# wawSmall-ar (U+06E5) is a spacing small letter that sits on the connecting
+# stroke before it, so a hamza following it is joined to that stroke exactly as
+# it would be to a kashida (e.g. the hamza of لِيَسُـۥٓـُٔوا۟ 17:7:12, which Cairo
+# text now spells with a plain U+0621 in place of its second tatweel).
+@before = [@aKashida alefabove-ar.medi yehabove-ar.medi highwaw-ar.medi wawSmall-ar @before.isol @before.fina];
 @after = [@aKashida alefabove-ar.medi yehabove-ar.medi highwaw-ar.medi alef-ar.fina.Tatweel @after.isol @before.isol @before.init];
 lookup Before {
     sub @before.isol by @before.init;
@@ -197,6 +201,16 @@ feature rlig {
     # Same, but with a dagger alef sitting between the hamza and the
     # following letter (e.g. hamza + dagger-alef denoting an elided "aa").
     sub @before' lookup Before hamza-ar' lookup MedialHamza alefabove-ar.isol' lookup DaggerAlefIsolToMedi @after' lookup After;
+    # And the other way round: a dagger alef (already the joining alefabove-ar.medi
+    # by the ccmp rules above, since it follows a joining letter) sitting
+    # between that letter and the hamza, e.g. the yaa of يٰٓـَٔادَمُ (2:33:2),
+    # written as yaa + fatha + dagger alef + madda + hamza + fatha + alef.
+    # The hamza joins both ways, so the letter before the dagger alef has to
+    # take its joining form too. Nothing else does it: the shaper's own
+    # joining pass saw a non-joining hamza as the next base and left the
+    # letter isolated (or final), and the rule above only upgrades the glyph
+    # directly in front of the hamza, which here is the dagger alef.
+    sub @before' lookup Before alefabove-ar.medi' hamza-ar' lookup MedialHamza @after' lookup After;
 } rlig;
 
 # This is the Unicode-sanctioned way of lam-alef with medial hamza.
