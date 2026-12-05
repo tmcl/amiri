@@ -213,6 +213,59 @@ feature rlig {
     sub @before' lookup Before alefabove-ar.medi' hamza-ar' lookup MedialHamza @after' lookup After;
 } rlig;
 
+#
+# Injected letters: CGJ + combining small letter
+#
+# A small letter that is not part of the rasm but written into the stream
+# between rasm letters -- the "dagger" alef of هَٰذَا, the small yaa of
+# إِبْرَٰهِـۧمَ, the small waw of لِيَسُـۥٓـُٔوا۟ -- is encoded as U+034F
+# COMBINING GRAPHEME JOINER followed by the combining small letter (U+0670,
+# U+06E7, U+08F3). A second CGJ follows when the small letter carries marks
+# of its own (CGJ U+06E7 CGJ U+0650: a small yaa with its own kasra), so
+# normalization cannot sort those marks in front of it, and they attach to
+# it rather than to the letter before. The same small letter without a CGJ
+# is a mark on its letter: the alef above the waw of زَكَوٰة.
+#
+# The combining marks are transparent to joining, so the shaper has already
+# joined the rasm letters on either side as if the small letter were not
+# there. All this has to do is give the small letter a spacing glyph: on a
+# connecting stroke (.medi) when the letter before it joins forward, on its
+# own (.isol, or the spacing small waw/yaa) when it does not. It runs after
+# the medial-hamza rules above, which re-join the letters around a U+0621
+# first, so a hamza next to a small letter (يَـٰٓـَٔادَمُ) is seen joined.
+#
+# The font must contain a CGJ glyph (uni034F, a zero-width mark) for any of
+# this to work: without one, HarfBuzz hides CGJ from lookups entirely.
+# Gitea quran-interlinear #222.
+@CgjInjectable = [alefabove-ar yehabove-ar highwaw-ar];
+@CgjLeftJoining = [@aAyn.init @aAyn.medi @aBaa.init @aBaa.medi @aFaa.init @aFaa.medi
+  @aHaa.init @aHaa.medi @aHeh.init @aHeh.medi @aKaf.init @aGaf.medi @aKaf.medi
+  @aLam.init @aLam.medi @aMem.init @aMem.medi @aSad.init @aSad.medi @aSen.init
+  @aSen.medi @aTaa.init @aTaa.medi @aYaa.init @before.init @before.medi @aKashida
+  alefabove-ar.medi yehabove-ar.medi highwaw-ar.medi hamza-ar.medi];
+
+lookup CgjInjectedMedi {
+    sub alefabove-ar by alefabove-ar.medi;
+    sub yehabove-ar by yehabove-ar.medi;
+    sub highwaw-ar by highwaw-ar.medi;
+} CgjInjectedMedi;
+
+lookup CgjInjectedIsol {
+    sub alefabove-ar by alefabove-ar.isol;
+    sub yehabove-ar by yehSmall-ar;
+    sub highwaw-ar by wawSmall-ar;
+} CgjInjectedIsol;
+
+lookup CgjInjected {
+    lookupflag UseMarkFilteringSet [uni034F alefabove-ar yehabove-ar highwaw-ar];
+    sub @CgjLeftJoining uni034F @CgjInjectable' lookup CgjInjectedMedi;
+    sub uni034F @CgjInjectable' lookup CgjInjectedIsol;
+} CgjInjected;
+
+feature rlig {
+    lookup CgjInjected;
+} rlig;
+
 # This is the Unicode-sanctioned way of lam-alef with medial hamza.
 feature ccmp {
     lookupflag IgnoreMarks;
