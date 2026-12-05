@@ -94,6 +94,14 @@ lookup DaggerAlefMedi {
 } DaggerAlefMedi;
 
 feature ccmp {
+    # A dagger alef written CGJ + U+0670 is an injected alef, and says so:
+    # CgjInjected (rlig, below) gives it its spacing form from the letter
+    # before as actually shaped. Without this, the rules below would claim
+    # it first -- HarfBuzz skips the default-ignorable CGJ while matching
+    # their context -- and decide by the letter's nominal identity, giving
+    # a final lam a connecting stroke into nothing (Gitea #222).
+    ignore sub uni034F alefabove-ar';
+
     # Hamza (any form) and the genuinely non-joining consonants, optionally
     # followed by their own shadda and/or fatha, then a bare dagger alef:
     # the isol (NBSP-equivalent) form. In real Tanzil 1.1 text the fatha is
