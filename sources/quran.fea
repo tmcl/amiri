@@ -264,10 +264,28 @@ lookup CgjInjectedIsol {
     sub highwaw-ar by wawSmall-ar;
 } CgjInjectedIsol;
 
+# A sign rather than a letter can have its own place in the stream too:
+# the ishmam diamond of 12:11 تَأۡمَ۫نَّا (U+06EB) stands for the damma of
+# the first of the two merged nuns, so it is printed in the space before
+# the written noon, not on the meem or the noon. Encoded CGJ + U+06EB, it
+# gets a base of its own: a connecting stroke (kashida) when the letter
+# before joins forward, NBSP otherwise.
+@CgjSign = [rhombusStopabove-ar];
+
+lookup CgjSignOnStroke {
+    sub rhombusStopabove-ar by kashida-ar rhombusStopabove-ar;
+} CgjSignOnStroke;
+
+lookup CgjSignStandalone {
+    sub rhombusStopabove-ar by nbspace rhombusStopabove-ar;
+} CgjSignStandalone;
+
 lookup CgjInjected {
-    lookupflag UseMarkFilteringSet [uni034F alefabove-ar yehabove-ar highwaw-ar];
+    lookupflag UseMarkFilteringSet [uni034F alefabove-ar yehabove-ar highwaw-ar rhombusStopabove-ar];
     sub @CgjLeftJoining uni034F @CgjInjectable' lookup CgjInjectedMedi;
     sub uni034F @CgjInjectable' lookup CgjInjectedIsol;
+    sub @CgjLeftJoining uni034F @CgjSign' lookup CgjSignOnStroke;
+    sub uni034F @CgjSign' lookup CgjSignStandalone;
 } CgjInjected;
 
 feature rlig {
