@@ -1,0 +1,115 @@
+{
+glyphname = "kashida-ar.ishmam";
+layers = (
+{
+anchors = (
+{
+name = AlefAbove;
+position = "{65, 244}";
+},
+{
+name = MarkAbove;
+position = "{65, 801}";
+},
+{
+name = MarkBelow;
+position = "{65, -327}";
+},
+{
+name = NoonAbove;
+position = "{65, 244}";
+}
+);
+layerId = "7FE84AD5-D318-40C5-A81A-3CDC73FF77D2";
+paths = (
+{
+closed = 1;
+nodes = (
+"-6 1 OFFCURVE",
+"-10 6 OFFCURVE",
+"-13 15 CURVE SMOOTH",
+"-25 59 LINE SMOOTH",
+"-32 83 OFFCURVE",
+"-24 93 OFFCURVE",
+"0 90 CURVE SMOOTH",
+"7 89 OFFCURVE",
+"22 88 OFFCURVE",
+"46 88 CURVE SMOOTH",
+"105 88 OFFCURVE",
+"121 89 OFFCURVE",
+"132 90 CURVE SMOOTH",
+"156 92 OFFCURVE",
+"164 82 OFFCURVE",
+"157 59 CURVE SMOOTH",
+"144 15 LINE SMOOTH",
+"142 6 OFFCURVE",
+"138 1 OFFCURVE",
+"132 0 CURVE SMOOTH",
+"118 -2 OFFCURVE",
+"102 -3 OFFCURVE",
+"46 -3 CURVE SMOOTH",
+"29 -3 OFFCURVE",
+"14 -2 OFFCURVE",
+"0 0 CURVE SMOOTH"
+);
+}
+);
+width = 131;
+},
+{
+anchors = (
+{
+name = AlefAbove;
+position = "{65, 244}";
+},
+{
+name = MarkAbove;
+position = "{65, 801}";
+},
+{
+name = MarkBelow;
+position = "{65, -327}";
+},
+{
+name = NoonAbove;
+position = "{65, 244}";
+}
+);
+layerId = "037FF2D3-C03F-44B0-90AB-89AFD43EFA27";
+paths = (
+{
+closed = 1;
+nodes = (
+"-13 -14 OFFCURVE",
+"-21 -5 OFFCURVE",
+"-26 11 CURVE SMOOTH",
+"-42 64 LINE SMOOTH",
+"-50 92 OFFCURVE",
+"-36 105 OFFCURVE",
+"0 103 CURVE SMOOTH",
+"16 102 OFFCURVE",
+"31 102 OFFCURVE",
+"46 102 CURVE SMOOTH",
+"95 102 OFFCURVE",
+"111 102 OFFCURVE",
+"132 104 CURVE SMOOTH",
+"167 107 OFFCURVE",
+"181 94 OFFCURVE",
+"173 65 CURVE SMOOTH",
+"158 11 LINE SMOOTH",
+"153 -5 OFFCURVE",
+"145 -14 OFFCURVE",
+"132 -15 CURVE SMOOTH",
+"119 -17 OFFCURVE",
+"104 -17 OFFCURVE",
+"86 -17 CURVE SMOOTH",
+"35 -17 OFFCURVE",
+"19 -17 OFFCURVE",
+"0 -15 CURVE SMOOTH"
+);
+}
+);
+width = 131;
+}
+);
+}

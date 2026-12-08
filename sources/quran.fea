@@ -270,22 +270,34 @@ lookup CgjInjectedIsol {
 # - The ishmam diamond of 12:11 تَأۡمَ۫نَّا (U+06EB) stands for the damma of
 #   the first of the two merged nuns, so it is printed in the space before
 #   the written noon, not on the meem or the noon.
+#   KFGQPC prints the same ishmam as a filled circle (U+06EC). Encoded
+#   CGJ + U+06EC it is placed the same way, as dotStopabove-ar.ishmam: the
+#   circle lowered so its centre is level with the bottom of the noon's
+#   dot, since U+06EC's own glyph sits at pause-mark height, and moved 60
+#   units left, so that the solid circle stands as far from the letter
+#   before as from the stroke beneath. U+06EC anywhere else is untouched.
+#   Either sign is followed by about one noon dot's width of space before
+#   the noon: a stroke (kashida-ar.ishmam, 131 units) where the letters
+#   join, a hair space where they don't; 60 units more for the circle
+#   (kashida-ar.1, narrownbspace), to make up for its shift.
 # - The small high noon (U+06E8), an injected noon (21:88 نُـۨجِي), which
 #   Tanzil and KFGQPC write on a tatweel.
-@CgjSign = [rhombusStopabove-ar noonabove-ar];
+@CgjSign = [rhombusStopabove-ar dotStopabove-ar noonabove-ar];
 
 lookup CgjSignOnStroke {
-    sub rhombusStopabove-ar by kashida-ar rhombusStopabove-ar;
+    sub rhombusStopabove-ar by kashida-ar rhombusStopabove-ar kashida-ar.ishmam;
+    sub dotStopabove-ar by kashida-ar dotStopabove-ar.ishmam kashida-ar.1;
     sub noonabove-ar by kashida-ar noonabove-ar;
 } CgjSignOnStroke;
 
 lookup CgjSignStandalone {
-    sub rhombusStopabove-ar by nbspace rhombusStopabove-ar;
+    sub rhombusStopabove-ar by nbspace rhombusStopabove-ar hairspace;
+    sub dotStopabove-ar by nbspace dotStopabove-ar.ishmam narrownbspace;
     sub noonabove-ar by nbspace noonabove-ar;
 } CgjSignStandalone;
 
 lookup CgjInjected {
-    lookupflag UseMarkFilteringSet [uni034F alefabove-ar yehabove-ar highwaw-ar rhombusStopabove-ar noonabove-ar];
+    lookupflag UseMarkFilteringSet [uni034F alefabove-ar yehabove-ar highwaw-ar rhombusStopabove-ar dotStopabove-ar noonabove-ar];
     sub @CgjLeftJoining uni034F @CgjInjectable' lookup CgjInjectedMedi;
     sub uni034F @CgjInjectable' lookup CgjInjectedIsol;
     sub @CgjLeftJoining uni034F @CgjSign' lookup CgjSignOnStroke;
